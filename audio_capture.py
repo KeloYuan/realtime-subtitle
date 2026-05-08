@@ -32,8 +32,6 @@ class AudioCapture:
         # Streaming mode settings
         self.streaming_mode = streaming_mode
         self.streaming_interval = streaming_interval
-        self.streaming_mode = streaming_mode
-        self.streaming_interval = streaming_interval
         self.streaming_step_size = streaming_step_size
         self.streaming_overlap = streaming_overlap
         

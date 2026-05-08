@@ -33,7 +33,7 @@ class Transcriber:
         print(f"[Transcriber] Using faster-whisper (CPU/CUDA) with model: {model_size}")
     
     def _init_mlx(self, model_size):
-        sssss
+        """Initialize MLX Whisper backend (Apple Silicon optimized)"""
         try:
             import mlx_whisper
             # MLX doesn't need explicit model loading here
@@ -96,7 +96,7 @@ class Transcriber:
                     # Convert the module itself if it has parameters/buffers
                     try:
                         module.to(dtype=torch.float32)
-                    except:
+                    except Exception:
                         pass
                     
                     # For complex objects with nested models
@@ -164,7 +164,7 @@ class Transcriber:
                              first = data[0]
                              if isinstance(first, (np.float64, np.double)):
                                  kwargs['dtype'] = torch.float32
-                except:
+                except Exception:
                     pass
             
             # Explicitly catch float64 requests and convert to float32
@@ -188,7 +188,7 @@ class Transcriber:
                     # Check explicitly for np.float64 instance (scalar)
                     elif isinstance(data, (np.float64, np.double)): 
                          dtype = torch.float32
-                except:
+                except Exception:
                     pass
             
             return self._original_torch_as_tensor(data, dtype=dtype, device=device)

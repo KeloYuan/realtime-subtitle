@@ -28,15 +28,22 @@ class Translator:
         self.base_url = base_url
         
         # Create HTTP client with SSL verification disabled (for self-signed certs)
+        import warnings
+        warnings.warn(
+            "[Translator] SSL verification disabled for HTTP client. "
+            "This is insecure and should only be used with trusted local servers.",
+            stacklevel=2,
+        )
         http_client = httpx.Client(verify=False)
         self.client = OpenAI(api_key=api_key, base_url=base_url, http_client=http_client)
         
-        # Logging
+        # Logging (mask API key for security)
+        masked_key = f"{api_key[:4]}****{api_key[-4:]}" if len(api_key) > 8 else "****"
         print(f"[Translator] Initialized:")
         print(f"  - Base URL: {base_url or 'https://api.openai.com/v1 (default)'}")
         print(f"  - Model: {model}")
         print(f"  - Target Language: {target_lang}")
-        print(f"  - API Key: {api_key[:8]}...{api_key[-4:] if len(api_key) > 12 else '***'}")
+        print(f"  - API Key: {masked_key}")
         
         # Context carryover for sentence continuity
         self.previous_text = ""
